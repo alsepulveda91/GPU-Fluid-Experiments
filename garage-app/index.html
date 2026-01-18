@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garage Storage QR</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <p class="eyebrow">Prototype</p>
+        <h1>Inventario inteligente de garage</h1>
+        <p class="subhead">
+          Detecta objetos, genera una lista y crea un QR para pegarlo en cajas de almacenamiento.
+        </p>
+      </div>
+      <button id="printQr" class="btn secondary">Imprimir QR</button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>Captura</h2>
+          <p>Usa cámara, video o sube una foto para detectar objetos.</p>
+        </div>
+        <div class="media">
+          <video id="video" autoplay playsinline></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <div class="controls">
+          <button id="startCamera" class="btn">Iniciar cámara</button>
+          <button id="capture" class="btn">Tomar foto</button>
+          <label class="btn ghost">
+            Subir foto
+            <input id="upload" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="status">
+          <span id="modelStatus">Modelo: cargando...</span>
+          <span id="cameraStatus">Cámara: desconectada</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Lista de objetos</h2>
+          <p>Revisa y ajusta el inventario detectado.</p>
+        </div>
+        <div class="list-area">
+          <ul id="items"></ul>
+          <div class="list-input">
+            <input id="manualItem" type="text" placeholder="Agregar objeto manualmente" />
+            <button id="addItem" class="btn">Agregar</button>
+            <button id="clearItems" class="btn ghost">Limpiar lista</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Etiqueta QR</h2>
+          <p>QR con el contenido y metadatos de la caja.</p>
+        </div>
+        <form id="qrForm" class="qr-form">
+          <label>
+            Nombre de la caja
+            <input id="boxName" type="text" placeholder="Caja 27 galones #1" required />
+          </label>
+          <label>
+            Ubicación
+            <input id="location" type="text" placeholder="Garage - Estante 2" />
+          </label>
+          <label>
+            Notas
+            <textarea id="notes" placeholder="Ej. Frágil, temporada invierno"></textarea>
+          </label>
+          <button type="submit" class="btn">Generar QR</button>
+        </form>
+        <div class="qr-output">
+          <canvas id="qr"></canvas>
+          <pre id="payload"></pre>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
